@@ -18,6 +18,8 @@ export default function Nav({ lang, profile }: { lang: Lang; profile: Profile })
           <Link href="/" className={link}>{t('dashboard')}</Link>
           <Link href="/samples" className={link}>{t('samples')}</Link>
           {canCreate && <Link href="/samples/new" className={link}>{t('new_sample')}</Link>}
+          {profile.role === 'admin' && <Link href="/users" className={link}>{t('users')}</Link>}
+          {profile.role === 'admin' && <Link href="/settings" className={link}>{t('settings')}</Link>}
         </nav>
         <div className="ms-auto flex items-center gap-2">
           <span className="hidden text-xs text-slate-500 sm:inline">
