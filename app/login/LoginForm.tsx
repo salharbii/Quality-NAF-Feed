@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useLang } from '@/components/LangProvider';
+import EnterOverlay from '@/components/EnterOverlay';
 
 export default function LoginForm({ inactive }: { inactive: boolean }) {
   const { t } = useLang();
@@ -12,6 +13,7 @@ export default function LoginForm({ inactive }: { inactive: boolean }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(inactive ? t('inactive') : null);
   const [loading, setLoading] = useState(false);
+  const [entering, setEntering] = useState<string | null>(null);
 
   // حساب غير مفعّل: نُنهي الجلسة حتى لا تحدث حلقة إعادة توجيه
   useEffect(() => {
@@ -28,11 +30,26 @@ export default function LoginForm({ inactive }: { inactive: boolean }) {
       setLoading(false);
       return;
     }
+    // شاشة ترحيب متحركة قبل الانتقال للوحة
+    const sb = createClient();
+    let name = '';
+    try {
+      const { data: u } = await sb.auth.getUser();
+      if (u.user) {
+        const { data: prof } = await sb.from('profiles').select('full_name').eq('id', u.user.id).maybeSingle();
+        name = prof?.full_name ?? '';
+      }
+    } catch {}
+    setEntering(name || email.split('@')[0]);
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    await new Promise((r) => setTimeout(r, reduce ? 300 : 2000));
     router.push('/');
     router.refresh();
   }
 
   return (
+    <>
+    {entering !== null && <EnterOverlay welcome={t('welcome')} name={entering} hint={t('entering')} />}
     <form onSubmit={onSubmit} className="card flex flex-col gap-3">
       <div>
         <label className="label">{t('email')}</label>
@@ -45,5 +62,6 @@ export default function LoginForm({ inactive }: { inactive: boolean }) {
       {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <button className="btn-primary" disabled={loading}>{t('sign_in')}</button>
     </form>
+    </>
   );
 }
