@@ -48,7 +48,7 @@ html, body {
 }
 
 /* ---------- الانتقال بعد الدخول: القمح ينمو ثم تنفتح الصفحة ---------- */
-.enter-half { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(#ffffff, #FFF8DB, #f1f5f9); }
+.enter-half { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--page-grad); }
 .enter-half-l { left: 0; }
 .enter-half-r { right: 0; }
 .enter-ghost { opacity: .13; filter: grayscale(1); }
@@ -72,4 +72,42 @@ html, body {
   .enter-scene, .enter-grow, .enter-slogan-in, .enter-open .enter-content, .enter-open .enter-half-l, .enter-open .enter-half-r, .page-enter, .page-enter-late { animation: none !important; }
   .enter-grow { clip-path: none; }
   .enter-slogan-in { opacity: 1; transform: none; }
+}
+
+/* ---------- الوضع الداكن (للشاشة فقط، الطباعة تبقى فاتحة) ---------- */
+:root { --page-grad: linear-gradient(#ffffff, #FFF8DB, #f1f5f9); }
+.page-bg { background: var(--page-grad); }
+
+@media screen {
+  html.dark { color-scheme: dark; --page-grad: linear-gradient(#0b1220, #14192b, #0b1220); }
+  .dark .bg-white { background-color: #111a2e; }
+  .dark .bg-slate-50 { background-color: #0b1220; }
+  .dark .bg-slate-100, .dark .hover\:bg-slate-100:hover, .dark .disabled\:bg-slate-100:disabled { background-color: #1a2540; }
+  .dark .hover\:bg-slate-50:hover { background-color: #16203a; }
+  .dark .text-slate-900 { color: #f1f5f9; }
+  .dark .text-slate-700 { color: #cbd5e1; }
+  .dark .text-slate-600, .dark .th, .dark .label { color: #aab4c6; }
+  .dark .text-slate-500 { color: #8b98ae; }
+  .dark .border-slate-100 { border-color: #1c2842; }
+  .dark .border-slate-200 { border-color: #24324d; }
+  .dark .border-slate-300 { border-color: #33445f; }
+  .dark .bg-red-50, .dark .\!bg-red-50 { background-color: rgba(239,68,68,.14) !important; }
+  .dark .bg-red-100 { background-color: rgba(239,68,68,.2); }
+  .dark .text-red-700, .dark .text-red-800, .dark .\!text-red-700 { color: #fca5a5; }
+  .dark .bg-emerald-50, .dark .\!bg-emerald-50 { background-color: rgba(16,185,129,.14) !important; }
+  .dark .bg-emerald-100 { background-color: rgba(16,185,129,.2); }
+  .dark .text-emerald-700, .dark .text-emerald-800 { color: #6ee7b7; }
+  .dark .bg-amber-100 { background-color: rgba(245,158,11,.2); }
+  .dark .text-amber-700, .dark .text-amber-800 { color: #fcd34d; }
+  .dark .bg-brand-50 { background-color: rgba(252,195,0,.1); }
+  .dark .text-brand-700 { color: #FDD43A; }
+  .dark .text-brand-900 { color: #FDE68A; }
+  .dark .card { background-color: #111a2e; border-color: #24324d; }
+  .dark .input { background-color: #0d1527; color: #e5e9f2; border-color: #33445f; }
+  .dark .input::placeholder { color: #6b7a93; }
+  .dark .input:disabled { background-color: #1a2540; }
+  .dark .btn-secondary { background-color: #111a2e; color: #cbd5e1; border-color: #33445f; }
+  .dark .btn-secondary:hover { background-color: #1a2540; }
+  .dark .keep-light { background-color: #fff !important; color: #0f172a !important; }
+  .dark .login-dot { background: rgba(252,195,0,.25); }
 }

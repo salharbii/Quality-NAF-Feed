@@ -41,7 +41,7 @@ export default function LabelSheet({ labels, defaultSize }: { labels: Label[]; d
           labels.map((l) => (
             <div
               key={l.id}
-              className="flex items-center gap-[1.5mm] overflow-hidden border border-slate-300 bg-white p-[1.5mm] print:break-after-page print:border-0"
+              className="keep-light flex items-center gap-[1.5mm] overflow-hidden border border-slate-300 bg-white p-[1.5mm] print:break-after-page print:border-0"
               style={{ width: `${d.w}mm`, height: `${d.h}mm`, boxSizing: 'border-box' }}
             >
               <QRCodeSVG value={`${origin}/q/${l.token}`} size={d.qr * 3.78} level="M" style={{ width: `${d.qr}mm`, height: `${d.qr}mm`, flexShrink: 0 }} />

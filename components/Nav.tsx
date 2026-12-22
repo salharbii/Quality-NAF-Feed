@@ -8,6 +8,7 @@ import { BRAND } from '@/lib/brand';
 import type { Profile } from '@/lib/session';
 import LangToggle from './LangToggle';
 import SignOutButton from './SignOutButton';
+import ThemeToggle from './ThemeToggle';
 
 // شريط جانبي ثابت على اليمين (قائمة منسدلة على الشاشات الصغيرة)
 export default function Nav({ lang, profile }: { lang: Lang; profile: Profile }) {
@@ -84,6 +85,7 @@ export default function Nav({ lang, profile }: { lang: Lang; profile: Profile })
           </div>
           <div className="flex gap-2">
             <LangToggle />
+            <ThemeToggle />
             <SignOutButton />
           </div>
         </div>
