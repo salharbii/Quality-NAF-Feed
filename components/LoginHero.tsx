@@ -18,7 +18,7 @@ const dots = Array.from({ length: 12 }, (_, i) => ({
   dur: `${8 + (i % 5) * 2}s`,
 }));
 
-export default function LoginHero({ subtitle }: { subtitle: string }) {
+export default function LoginHero({ subtitle, slogan }: { subtitle: string; slogan: string }) {
   return (
     <div className="relative flex flex-col items-center gap-4 text-center">
       <div className="pointer-events-none absolute inset-x-0 -top-6 bottom-0 overflow-hidden" aria-hidden>
@@ -38,6 +38,7 @@ export default function LoginHero({ subtitle }: { subtitle: string }) {
       </div>
 
       <div className="login-bar" />
+      <p className="login-rise text-xl font-bold text-brand-700" style={{ animationDelay: '2.2s' }}>{slogan}</p>
       <p className="login-rise text-sm font-medium text-slate-600" style={{ animationDelay: '2.3s' }}>{subtitle}</p>
     </div>
   );

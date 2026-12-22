@@ -3,6 +3,7 @@ import { getLang } from '@/lib/lang';
 import { tr } from '@/lib/i18n';
 import LangToggle from '@/components/LangToggle';
 import LoginHero from '@/components/LoginHero';
+import { slogan } from '@/lib/brand';
 
 export default function LoginPage({ searchParams }: { searchParams: { e?: string } }) {
   const lang = getLang();
@@ -12,7 +13,7 @@ export default function LoginPage({ searchParams }: { searchParams: { e?: string
         <div className="flex justify-end">
           <LangToggle />
         </div>
-        <LoginHero subtitle={tr(lang, 'app_name')} />
+        <LoginHero subtitle={tr(lang, 'app_name')} slogan={slogan(lang)} />
         <LoginForm inactive={searchParams.e === 'inactive'} />
       </main>
     </div>

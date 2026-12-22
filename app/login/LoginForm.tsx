@@ -5,9 +5,10 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useLang } from '@/components/LangProvider';
 import EnterScene from '@/components/EnterScene';
+import { slogan } from '@/lib/brand';
 
 export default function LoginForm({ inactive }: { inactive: boolean }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -52,7 +53,7 @@ export default function LoginForm({ inactive }: { inactive: boolean }) {
 
   return (
     <>
-    {entering !== null && <EnterScene mode="grow" welcome={t('welcome')} name={entering} hint={t('entering')} />}
+    {entering !== null && <EnterScene mode="grow" welcome={t('welcome')} name={entering} hint={t('entering')} slogan={slogan(lang)} />}
     <form onSubmit={onSubmit} className="card flex flex-col gap-3">
       <div>
         <label className="label">{t('email')}</label>

@@ -55,6 +55,7 @@ html, body {
 .enter-grow { clip-path: inset(100% 0 0 0); animation: login-grow 2.3s cubic-bezier(.45,.05,.25,1) .1s forwards; }
 .enter-scene { animation: enter-in .3s ease-out both; }
 .enter-open { animation: none; }
+.enter-slogan-in { opacity: 0; transform: translateY(8px); animation: login-up .9s ease-out 1.1s forwards; }
 .enter-open .enter-content { animation: enter-content-out .55s ease-in .15s forwards; }
 .enter-open .enter-half-l { animation: enter-door-l .9s cubic-bezier(.7,0,.2,1) .5s forwards; }
 .enter-open .enter-half-r { animation: enter-door-r .9s cubic-bezier(.7,0,.2,1) .5s forwards; }
@@ -68,6 +69,7 @@ html, body {
 @keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .enter-scene, .enter-grow, .enter-open .enter-content, .enter-open .enter-half-l, .enter-open .enter-half-r, .page-enter, .page-enter-late { animation: none !important; }
+  .enter-scene, .enter-grow, .enter-slogan-in, .enter-open .enter-content, .enter-open .enter-half-l, .enter-open .enter-half-r, .page-enter, .page-enter-late { animation: none !important; }
   .enter-grow { clip-path: none; }
+  .enter-slogan-in { opacity: 1; transform: none; }
 }
