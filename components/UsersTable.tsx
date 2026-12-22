@@ -75,7 +75,7 @@ export default function UsersTable({ rows, meId }: { rows: Row[]; meId: string }
               <tr key={r.id} className="border-b border-slate-100 align-top">
                 <td className="td">
                   <input className="input" value={r.full_name ?? ''} onChange={(e) => edit(r.id, { full_name: e.target.value })} />
-                  {self && <span className="text-[11px] text-emerald-700">{t('you')}</span>}
+                  {self && <span className="text-[11px] text-brand-700">{t('you')}</span>}
                 </td>
                 <td className="td text-xs text-slate-600" dir="ltr">{r.email ?? '—'}</td>
                 <td className="td">

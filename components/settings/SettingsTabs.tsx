@@ -44,7 +44,7 @@ export default function SettingsTabs({ data, meId }: { data: any; meId: string }
           <button
             key={k}
             onClick={() => setTab(k)}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium ${tab === k ? 'bg-emerald-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'}`}
+            className={`rounded-lg px-3 py-1.5 text-sm font-medium ${tab === k ? 'bg-brand-500 font-semibold text-slate-900' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'}`}
           >
             {t(label)}
           </button>

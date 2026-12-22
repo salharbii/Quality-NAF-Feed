@@ -128,7 +128,7 @@ export default function ProductsManager({ products, fields, specs, meId }: { pro
             <li key={p.id}>
               <button
                 onClick={() => choose(p.id)}
-                className={`w-full rounded-lg px-3 py-2 text-start text-sm ${sel === p.id ? 'bg-emerald-50 font-semibold text-emerald-800' : 'hover:bg-slate-100'} ${p.is_active ? '' : 'opacity-50'}`}
+                className={`w-full rounded-lg px-3 py-2 text-start text-sm ${sel === p.id ? 'bg-brand-50 font-semibold text-brand-900' : 'hover:bg-slate-100'} ${p.is_active ? '' : 'opacity-50'}`}
               >
                 {pick(lang, p.name_ar, p.name_en)}
                 {p.code && <span className="ms-2 text-xs text-slate-500" dir="ltr">{p.code}</span>}

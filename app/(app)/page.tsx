@@ -62,7 +62,7 @@ export default async function Dashboard() {
             {(recent.data ?? []).map((s: any) => (
               <tr key={s.id} className="border-b border-slate-100">
                 <td className="td font-medium">
-                  <Link className="text-emerald-700 hover:underline" href={`/samples/${s.id}`}>{s.sample_no}</Link>
+                  <Link className="text-brand-700 underline-offset-2 hover:underline" href={`/samples/${s.id}`}>{s.sample_no}</Link>
                 </td>
                 <td className="td">{pick(lang, s.product?.name_ar, s.product?.name_en)}</td>
                 <td className="td">{fmtDate(s.sampled_at, lang)}</td>

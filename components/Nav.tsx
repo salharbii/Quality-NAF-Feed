@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { tr, type Lang } from '@/lib/i18n';
 import type { Profile } from '@/lib/session';
+import { BRAND } from '@/lib/brand';
 import LangToggle from './LangToggle';
 import SignOutButton from './SignOutButton';
 
@@ -11,8 +12,10 @@ export default function Nav({ lang, profile }: { lang: Lang; profile: Profile })
   return (
     <header className="border-b border-slate-200 bg-white print:hidden">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-2">
-        <Link href="/" className="me-3 text-base font-bold text-emerald-700">
-          {t('app_name')}
+        <Link href="/" className="me-3 flex items-center gap-2 text-base font-bold text-slate-900">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo.png" alt={BRAND.en} className="h-9 w-auto" />
+          <span className="hidden border-s border-slate-300 ps-2 sm:inline">{t('app_name')}</span>
         </Link>
         <nav className="flex flex-wrap items-center gap-1">
           <Link href="/" className={link}>{t('dashboard')}</Link>

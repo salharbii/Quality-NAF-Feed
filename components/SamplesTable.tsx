@@ -62,7 +62,7 @@ export default function SamplesTable({ rows, canPrint }: { rows: Row[]; canPrint
                 </td>
               )}
               <td className="td font-medium">
-                <Link className="text-emerald-700 hover:underline" href={`/samples/${r.id}`}>{r.sample_no}</Link>
+                <Link className="text-brand-700 underline-offset-2 hover:underline" href={`/samples/${r.id}`}>{r.sample_no}</Link>
               </td>
               <td className="td">{r.product}</td>
               <td className="td">{r.batch}</td>

@@ -8,10 +8,10 @@ html, body {
 
 @layer components {
   .btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50; }
-  .btn-primary { @apply btn bg-emerald-600 text-white hover:bg-emerald-700; }
+  .btn-primary { @apply btn bg-brand-500 font-semibold text-slate-900 hover:bg-brand-600; }
   .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-100; }
   .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
-  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:bg-slate-100; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 disabled:bg-slate-100; }
   .card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm; }
   .label { @apply mb-1 block text-xs font-medium text-slate-600; }
   .th { @apply px-3 py-2 text-start text-xs font-semibold text-slate-600; }
@@ -20,4 +20,29 @@ html, body {
 
 @media print {
   body { background: #fff !important; }
+}
+
+/* ---------- شاشة الدخول المتحركة (شعار ناف) ---------- */
+.login-wheat { clip-path: inset(100% 0 0 0); animation: login-grow 1.5s cubic-bezier(.3,.7,.2,1) .2s forwards, login-sway 6s ease-in-out 3s infinite; transform-origin: 50% 100%; }
+.login-mark { opacity: 0; transform: translateX(28px); clip-path: inset(0 0 0 100%); animation: login-slide 1s cubic-bezier(.2,.8,.2,1) 1.1s forwards; }
+.login-names { opacity: 0; transform: translateY(12px); animation: login-up .8s ease-out 2s forwards; }
+.login-glow { background: radial-gradient(circle, rgba(252,195,0,.35), transparent 70%); opacity: 0; animation: login-glow 2.4s ease-out .4s forwards; }
+.login-bar { height: 3px; width: 0; border-radius: 9999px; background: linear-gradient(90deg, transparent, #FCC300, transparent); animation: login-bar 1s ease-out 2.1s forwards; }
+.login-rise { opacity: 0; transform: translateY(8px); animation: login-up .8s ease-out forwards; }
+.login-dot { position: absolute; bottom: -12px; border-radius: 9999px; background: rgba(252,195,0,.35); animation: login-float linear infinite; }
+
+@keyframes login-grow { to { clip-path: inset(0 0 0 0); } }
+@keyframes login-slide { to { opacity: 1; transform: translateX(0); clip-path: inset(0 0 0 0); } }
+@keyframes login-up { to { opacity: 1; transform: translateY(0); } }
+@keyframes login-glow { 0% { opacity: 0; transform: translateX(-50%) scale(.4); } 60% { opacity: 1; } 100% { opacity: .6; transform: translateX(-50%) scale(1.3); } }
+@keyframes login-sway { 0%,100% { transform: rotate(0); } 50% { transform: rotate(1.6deg); } }
+@keyframes login-bar { to { width: 60%; } }
+@keyframes login-float { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-360px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .login-wheat, .login-mark, .login-names, .login-glow, .login-bar, .login-rise, .login-dot { animation: none !important; }
+  .login-wheat, .login-mark { clip-path: none; }
+  .login-mark, .login-names, .login-rise { opacity: 1; transform: none; }
+  .login-bar { width: 60%; }
+  .login-glow, .login-dot { display: none; }
 }
