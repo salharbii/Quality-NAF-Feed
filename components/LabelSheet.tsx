@@ -7,9 +7,9 @@ import { useLang } from './LangProvider';
 type Label = { id: string; sample_no: string; date: string; product: string; batch: string; token: string };
 
 // أبعاد بالملّيمتر: الملصق، مربع الـ QR، أحجام الخط بالنقطة
-const SIZES: Record<string, { w: number; h: number; qr: number; f1: number; f2: number; logo: number }> = {
-  '50x30': { w: 50, h: 30, qr: 22, f1: 7.5, f2: 6, logo: 4.5 },
-  '60x40': { w: 60, h: 40, qr: 31, f1: 9, f2: 7, logo: 6 },
+const SIZES: Record<string, { w: number; h: number; qr: number; f1: number; f2: number; fq: number }> = {
+  '50x30': { w: 50, h: 30, qr: 16.5, f1: 7, f2: 5.5, fq: 4 },
+  '60x40': { w: 60, h: 40, qr: 23, f1: 9, f2: 7, fq: 5 },
 };
 
 export default function LabelSheet({ labels, defaultSize }: { labels: Label[]; defaultSize: string }) {
@@ -41,20 +41,21 @@ export default function LabelSheet({ labels, defaultSize }: { labels: Label[]; d
           labels.map((l) => (
             <div
               key={l.id}
-              className="keep-light flex items-center gap-[1.5mm] overflow-hidden border border-slate-300 bg-white p-[1.5mm] print:break-after-page print:border-0"
+              className="keep-light flex flex-col items-center justify-center gap-[0.4mm] overflow-hidden border border-slate-300 bg-white p-[1mm] text-center leading-none print:break-after-page print:border-0"
               style={{ width: `${d.w}mm`, height: `${d.h}mm`, boxSizing: 'border-box' }}
             >
-              <QRCodeSVG value={`${origin}/q/${l.token}`} size={d.qr * 3.78} level="M" style={{ width: `${d.qr}mm`, height: `${d.qr}mm`, flexShrink: 0 }} />
-              <div className="min-w-0 leading-tight" style={{ fontSize: `${d.f2}pt` }} dir="auto">
-                <div className="mb-[0.6mm] flex items-center gap-[1mm]" dir="ltr">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/brand/logo.png" alt="" style={{ height: `${d.logo}mm`, width: 'auto' }} />
-                  <span className="font-bold tracking-wide" style={{ fontSize: `${d.f2 - 2}pt` }}>QUALITY CONTROL</span>
-                </div>
-                <div className="font-bold" style={{ fontSize: `${d.f1}pt` }} dir="ltr">{l.sample_no}</div>
-                <div className="truncate">{l.product}</div>
-                {l.batch && <div className="truncate" dir="ltr">{l.batch}</div>}
-                <div>{l.date}</div>
+              <div className="font-bold tracking-wide" style={{ fontSize: `${d.fq}pt` }} dir="ltr">QUALITY CONTROL</div>
+              <QRCodeSVG
+                value={`${origin}/q/${l.token}`}
+                size={d.qr * 3.78}
+                level="Q"
+                imageSettings={{ src: '/brand/qr-logo.png', width: Math.round(d.qr * 3.78 * 0.22), height: Math.round(d.qr * 3.78 * 0.22), excavate: true }}
+                style={{ width: `${d.qr}mm`, height: `${d.qr}mm`, flexShrink: 0 }}
+              />
+              <div className="w-full min-w-0" dir="auto" style={{ fontSize: `${d.f2}pt` }}>
+                <div className="font-bold leading-tight" style={{ fontSize: `${d.f1}pt` }} dir="ltr">{l.sample_no}</div>
+                <div className="truncate leading-tight">{l.product}</div>
+                <div className="truncate leading-tight" dir="ltr">{[l.batch, l.date].filter(Boolean).join(' · ')}</div>
               </div>
             </div>
           ))}

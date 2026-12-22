@@ -34,7 +34,7 @@ export default function QrPanel({ sampleId, token, isAdmin }: { sampleId: string
   return (
     <div className="card flex flex-col items-center gap-3 text-center">
       <h2 className="text-sm font-semibold">{t('qr')}</h2>
-      {origin ? <QRCodeSVG value={url} size={176} level="M" includeMargin /> : <div className="h-44 w-44" />}
+      {origin ? <QRCodeSVG value={url} size={200} level="Q" includeMargin imageSettings={{ src: '/brand/qr-logo.png', width: 44, height: 44, excavate: true }} /> : <div className="h-52 w-52" />}
       <p className="text-[11px] text-slate-500">{t('qr_hint')}</p>
       <div className="flex w-full flex-col gap-2">
         <Link className="btn-primary" href={`/labels?ids=${sampleId}`}>{t('print_labels')}</Link>
