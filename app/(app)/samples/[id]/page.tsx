@@ -7,6 +7,7 @@ import { fmtDate } from '@/lib/format';
 import StatusBadge from '@/components/StatusBadge';
 import SampleEditor from '@/components/SampleEditor';
 import QrPanel from '@/components/QrPanel';
+import DeleteSampleButton from '@/components/DeleteSampleButton';
 
 export default async function SampleDetail({ params }: { params: { id: string } }) {
   const lang = getLang();
@@ -96,6 +97,7 @@ export default async function SampleDetail({ params }: { params: { id: string } 
           {isStaff && qr.data?.token && (
             <QrPanel sampleId={s.id} token={qr.data.token} isAdmin={profile.role === 'admin'} />
           )}
+          {profile.role === 'admin' && <DeleteSampleButton sampleId={s.id} sampleNo={s.sample_no} />}
         </div>
       </div>
 

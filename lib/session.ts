@@ -11,7 +11,7 @@ export type Profile = {
 
 // معرّف المستخدم من الـJWT المحفوظ في الكوكي دون رحلة شبكة إلى Supabase.
 // الأمان لا يعتمد على هذا: كل الاستعلامات تمر عبر RLS ويتحقق Supabase من الـJWT عند كل طلب.
-function userIdFromToken(token: string | undefined): string | null {
+export function userIdFromToken(token: string | undefined): string | null {
   try {
     const part = token?.split('.')[1];
     if (!part) return null;

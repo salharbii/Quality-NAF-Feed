@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 import { useLang } from '@/components/LangProvider';
 import EnterScene from '@/components/EnterScene';
 import { slogan } from '@/lib/brand';
+import { toEmail } from '@/lib/admin';
 
 export default function LoginForm({ inactive }: { inactive: boolean }) {
   const { t, lang } = useLang();
@@ -25,7 +26,7 @@ export default function LoginForm({ inactive }: { inactive: boolean }) {
     e.preventDefault();
     setLoading(true);
     setError(null);
-    const { error } = await createClient().auth.signInWithPassword({ email: email.trim(), password });
+    const { error } = await createClient().auth.signInWithPassword({ email: toEmail(email), password });
     if (error) {
       setError(t('invalid_login'));
       setLoading(false);
@@ -56,8 +57,8 @@ export default function LoginForm({ inactive }: { inactive: boolean }) {
     {entering !== null && <EnterScene mode="grow" welcome={t('welcome')} name={entering} hint={t('entering')} slogan={slogan(lang)} />}
     <form onSubmit={onSubmit} className="card flex flex-col gap-3">
       <div>
-        <label className="label">{t('email')}</label>
-        <input className="input" type="email" dir="ltr" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <label className="label">{t('username_or_email')}</label>
+        <input className="input" type="text" dir="ltr" autoComplete="username" autoCapitalize="none" autoCorrect="off" required value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <div>
         <label className="label">{t('password')}</label>

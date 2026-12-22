@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useLang } from './LangProvider';
+import { usernameOf } from '@/lib/admin';
+import { apiError, genPassword } from './UserCreateForm';
 
 type Row = {
   id: string;
@@ -22,6 +24,8 @@ export default function UsersTable({ rows, meId }: { rows: Row[]; meId: string }
   const [dirty, setDirty] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<Record<string, { ok: boolean; text: string }>>({});
+  const [pwFor, setPwFor] = useState<string | null>(null);
+  const [pw, setPw] = useState('');
 
   const edit = (id: string, patch: Partial<Row>) => {
     setItems((list) => list.map((r) => (r.id === id ? { ...r, ...patch } : r)));
@@ -54,13 +58,25 @@ export default function UsersTable({ rows, meId }: { rows: Row[]; meId: string }
     router.refresh();
   }
 
+  async function setPassword(id: string) {
+    if (pw.length < 8) return setMsg((m) => ({ ...m, [id]: { ok: false, text: t('pw_min') } }));
+    setBusy(id);
+    const res = await fetch('/api/admin/users', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, password: pw }) });
+    const j = await res.json().catch(() => ({}));
+    setBusy(null);
+    if (!res.ok) return setMsg((m) => ({ ...m, [id]: { ok: false, text: apiError(t, j) } }));
+    setMsg((m) => ({ ...m, [id]: { ok: true, text: `${t('password_set')}: ${pw}` } }));
+    setPwFor(null);
+    setPw('');
+  }
+
   return (
     <div className="card overflow-x-auto">
       <table className="w-full min-w-[860px]">
         <thead className="border-b border-slate-200">
           <tr>
             <th className="th">{t('full_name')}</th>
-            <th className="th">{t('email_col')}</th>
+            <th className="th">{t('username')}</th>
             <th className="th w-28">{t('employee_no')}</th>
             <th className="th">{t('job_title')}</th>
             <th className="th w-32">{t('role')}</th>
@@ -77,7 +93,7 @@ export default function UsersTable({ rows, meId }: { rows: Row[]; meId: string }
                   <input className="input" value={r.full_name ?? ''} onChange={(e) => edit(r.id, { full_name: e.target.value })} />
                   {self && <span className="text-[11px] text-brand-700">{t('you')}</span>}
                 </td>
-                <td className="td text-xs text-slate-600" dir="ltr">{r.email ?? '—'}</td>
+                <td className="td text-xs text-slate-600" dir="ltr">{usernameOf(r.email)}</td>
                 <td className="td">
                   <input className="input" dir="ltr" value={r.employee_no ?? ''} onChange={(e) => edit(r.id, { employee_no: e.target.value })} />
                 </td>
@@ -111,6 +127,16 @@ export default function UsersTable({ rows, meId }: { rows: Row[]; meId: string }
                   <button className="btn-primary !py-1" disabled={!dirty[r.id] || busy === r.id} onClick={() => save(r)}>
                     {busy === r.id ? t('saving') : t('save')}
                   </button>
+                  <button className="mt-1 text-xs text-slate-600 underline" onClick={() => { setPwFor(pwFor === r.id ? null : r.id); setPw(''); }}>
+                    {t('new_password')}
+                  </button>
+                  {pwFor === r.id && (
+                    <div className="mt-1 flex gap-1">
+                      <input className="input !py-1" dir="ltr" value={pw} onChange={(e) => setPw(e.target.value)} />
+                      <button className="btn-secondary !px-2 !py-1" onClick={() => setPw(genPassword())}>{t('gen_password')}</button>
+                      <button className="btn-primary !px-2 !py-1" disabled={busy === r.id} onClick={() => setPassword(r.id)}>{t('set_password')}</button>
+                    </div>
+                  )}
                   {msg[r.id] && (
                     <p className={`mt-1 text-xs ${msg[r.id].ok ? 'text-emerald-700' : 'text-red-700'}`}>{msg[r.id].text}</p>
                   )}

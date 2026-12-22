@@ -24,6 +24,7 @@ export default function Nav({ lang, profile }: { lang: Lang; profile: Profile })
     ...(canCreate ? [{ href: '/samples/new', label: t('new_sample') }] : []),
     ...(profile.role === 'admin'
       ? [
+          { href: '/trash', label: t('trash') },
           { href: '/users', label: t('users') },
           { href: '/settings', label: t('settings') },
         ]

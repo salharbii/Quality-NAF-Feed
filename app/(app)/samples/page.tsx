@@ -107,7 +107,7 @@ export default async function SamplesPage({ searchParams }: { searchParams: SP }
       </form>
 
       {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error.message}</p>}
-      <SamplesTable rows={rows} canPrint={profile.role !== 'viewer'} />
+      <SamplesTable rows={rows} canPrint={profile.role !== 'viewer'} canDelete={profile.role === 'admin'} />
       <p className="text-xs text-slate-500">{t('limit_note')}</p>
     </div>
   );
