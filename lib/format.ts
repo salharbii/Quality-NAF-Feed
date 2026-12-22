@@ -43,3 +43,14 @@ export function startOfTodayISO(): string {
   const day = new Date().toLocaleDateString('en-CA', { timeZone: TZ });
   return new Date(`${day}T00:00:00+03:00`).toISOString();
 }
+
+// تاريخ ثابت الترتيب للملصقات: 2026-12-23 02:20 (أرقام لاتينية، توقيت الرياض، 24 ساعة)
+export function fmtLabelDate(d: string | Date | null | undefined): string {
+  if (!d) return '';
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', numberingSystem: 'latn',
+  } as any).formatToParts(new Date(d));
+  const g = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  return `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`;
+}

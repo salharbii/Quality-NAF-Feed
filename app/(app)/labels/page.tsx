@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import { getLang } from '@/lib/lang';
 import { pick } from '@/lib/i18n';
 import { requireProfile } from '@/lib/session';
-import { fmtDate } from '@/lib/format';
+import { fmtLabelDate } from '@/lib/format';
 import LabelSheet from '@/components/LabelSheet';
 
 export default async function LabelsPage({ searchParams }: { searchParams: { ids?: string } }) {
@@ -20,7 +20,7 @@ export default async function LabelsPage({ searchParams }: { searchParams: { ids
     ids.length
       ? supabase
           .from('samples')
-          .select('id, sample_no, sampled_at, product:products(name_ar,name_en), batch:batches(batch_number)')
+          .select('id, sample_no, sampled_at, product:products(name_ar,name_en), batch:batches(batch_number), inspector:profiles!samples_inspector_id_fkey(full_name)')
           .in('id', ids)
       : Promise.resolve({ data: [] as any[] }),
     ids.length
@@ -36,7 +36,8 @@ export default async function LabelsPage({ searchParams }: { searchParams: { ids
     .map((s: any) => ({
       id: s.id,
       sample_no: s.sample_no,
-      date: fmtDate(s.sampled_at, lang),
+      date: fmtLabelDate(s.sampled_at),
+      inspector: s.inspector?.full_name ?? '',
       product: pick(lang, s.product?.name_ar, s.product?.name_en),
       batch: s.batch?.batch_number ?? '',
       token: tokenOf.get(s.id) ?? '',
