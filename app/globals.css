@@ -47,23 +47,27 @@ html, body {
   .login-glow, .login-dot { display: none; }
 }
 
-/* ---------- الانتقال بعد الدخول ---------- */
-.enter-overlay { animation: enter-in .35s ease-out both; }
-.enter-wheat { animation: enter-pulse 1.4s ease-in-out infinite; transform-origin: 50% 100%; }
-.enter-ring { position: absolute; width: 190px; height: 190px; border-radius: 9999px; border: 3px solid rgba(252,195,0,.45); animation: enter-ring 1.6s ease-out infinite; margin-bottom: 70px; }
-.enter-text { animation: login-up .7s ease-out .25s both; }
-.enter-track { width: 180px; height: 4px; border-radius: 9999px; background: #e2e8f0; overflow: hidden; }
-.enter-fill { height: 100%; width: 0; border-radius: 9999px; background: linear-gradient(90deg, #FCC300, #E0AB00); animation: enter-fill 1.9s cubic-bezier(.4,0,.2,1) forwards; }
-.page-enter { animation: page-enter .55s ease-out both; }
+/* ---------- الانتقال بعد الدخول: القمح ينمو ثم تنفتح الصفحة ---------- */
+.enter-half { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(#ffffff, #FFF8DB, #f1f5f9); }
+.enter-half-l { left: 0; }
+.enter-half-r { right: 0; }
+.enter-ghost { opacity: .13; filter: grayscale(1); }
+.enter-grow { clip-path: inset(100% 0 0 0); animation: login-grow 2.3s cubic-bezier(.45,.05,.25,1) .1s forwards; }
+.enter-scene { animation: enter-in .3s ease-out both; }
+.enter-open { animation: none; }
+.enter-open .enter-content { animation: enter-content-out .55s ease-in .15s forwards; }
+.enter-open .enter-half-l { animation: enter-door-l .9s cubic-bezier(.7,0,.2,1) .5s forwards; }
+.enter-open .enter-half-r { animation: enter-door-r .9s cubic-bezier(.7,0,.2,1) .5s forwards; }
+.page-enter { animation: page-enter .5s ease-out both; }
+.page-enter-late { animation: page-enter .5s ease-out .9s both; }
 
 @keyframes enter-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes enter-pulse { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.08) rotate(2deg); } }
-@keyframes enter-ring { 0% { transform: scale(.55); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
-@keyframes enter-fill { to { width: 100%; } }
+@keyframes enter-content-out { to { opacity: 0; transform: scale(1.4); } }
+@keyframes enter-door-l { to { transform: translateX(-101%); } }
+@keyframes enter-door-r { to { transform: translateX(101%); } }
 @keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .enter-overlay, .enter-wheat, .enter-ring, .enter-text, .enter-fill, .page-enter { animation: none !important; }
-  .enter-fill { width: 100%; }
-  .enter-ring { display: none; }
+  .enter-scene, .enter-grow, .enter-open .enter-content, .enter-open .enter-half-l, .enter-open .enter-half-r, .page-enter, .page-enter-late { animation: none !important; }
+  .enter-grow { clip-path: none; }
 }

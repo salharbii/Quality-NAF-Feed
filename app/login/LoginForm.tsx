@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useLang } from '@/components/LangProvider';
-import EnterOverlay from '@/components/EnterOverlay';
+import EnterScene from '@/components/EnterScene';
 
 export default function LoginForm({ inactive }: { inactive: boolean }) {
   const { t } = useLang();
@@ -40,16 +40,19 @@ export default function LoginForm({ inactive }: { inactive: boolean }) {
         name = prof?.full_name ?? '';
       }
     } catch {}
-    setEntering(name || email.split('@')[0]);
+    const shown = name || email.split('@')[0];
+    setEntering(shown);
+    router.prefetch('/');
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    await new Promise((r) => setTimeout(r, reduce ? 300 : 2000));
+    await new Promise((r) => setTimeout(r, reduce ? 300 : 2400));
+    document.cookie = `qc_enter=${encodeURIComponent(shown)}; path=/; max-age=30; samesite=lax`;
     router.push('/');
     router.refresh();
   }
 
   return (
     <>
-    {entering !== null && <EnterOverlay welcome={t('welcome')} name={entering} hint={t('entering')} />}
+    {entering !== null && <EnterScene mode="grow" welcome={t('welcome')} name={entering} hint={t('entering')} />}
     <form onSubmit={onSubmit} className="card flex flex-col gap-3">
       <div>
         <label className="label">{t('email')}</label>
