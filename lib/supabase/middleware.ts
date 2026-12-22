@@ -2,6 +2,9 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 export async function updateSession(request: NextRequest) {
+  // صفحة QR العامة لا تحتاج جلسة إطلاقًا
+  if (request.nextUrl.pathname.startsWith('/q/')) return NextResponse.next({ request });
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -21,9 +24,11 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
+  // getSession يقرأ الكوكي ويجدد الرمز عند قرب انتهائه دون رحلة شبكة في كل طلب
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session ? true : null;
 
   const path = request.nextUrl.pathname;
   const isPublic = path.startsWith('/login') || path.startsWith('/q/');
