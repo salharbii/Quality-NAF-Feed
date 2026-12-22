@@ -16,7 +16,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <>
       {enter && <OpenReveal name={enterName} />}
       <Nav lang={lang} profile={profile} />
-      <main className={`${enter ? 'page-enter-late' : 'page-enter'} mx-auto max-w-6xl px-4 py-4 print:max-w-none print:p-0`}>{children}</main>
+      <div className="md:mr-64 print:mr-0">
+        <main className={`${enter ? 'page-enter-late' : 'page-enter'} mx-auto max-w-6xl px-4 py-4 print:max-w-none print:p-0`}>{children}</main>
+      </div>
     </>
   );
 }

@@ -1,37 +1,93 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { tr, type Lang } from '@/lib/i18n';
-import type { Profile } from '@/lib/session';
 import { BRAND } from '@/lib/brand';
+import type { Profile } from '@/lib/session';
 import LangToggle from './LangToggle';
 import SignOutButton from './SignOutButton';
 
+// شريط جانبي ثابت على اليمين (قائمة منسدلة على الشاشات الصغيرة)
 export default function Nav({ lang, profile }: { lang: Lang; profile: Profile }) {
   const t = (k: string) => tr(lang, k);
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
+
   const canCreate = profile.role !== 'viewer';
-  const link = 'rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100';
+  const items: { href: string; label: string }[] = [
+    { href: '/', label: t('dashboard') },
+    { href: '/samples', label: t('samples') },
+    ...(canCreate ? [{ href: '/samples/new', label: t('new_sample') }] : []),
+    ...(profile.role === 'admin'
+      ? [
+          { href: '/users', label: t('users') },
+          { href: '/settings', label: t('settings') },
+        ]
+      : []),
+  ];
+  const active = (href: string) => {
+    if (href === '/') return pathname === '/';
+    if (href === '/samples') return pathname === '/samples' || (pathname.startsWith('/samples/') && pathname !== '/samples/new');
+    return pathname === href || pathname.startsWith(href + '/');
+  };
+
+  const logo = (
+    <Link href="/" className="flex flex-col items-center gap-1">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/logo.png" alt={BRAND.en} className="h-14 w-auto" />
+    </Link>
+  );
+
   return (
-    <header className="border-b border-slate-200 bg-white print:hidden">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-2">
-        <Link href="/" className="me-3 flex items-center gap-2 text-base font-bold text-slate-900">
+    <>
+      {/* شريط علوي صغير للجوال */}
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-3 py-2 md:hidden print:hidden">
+        <Link href="/" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo.png" alt={BRAND.en} className="h-9 w-auto" />
-          <span className="hidden border-s border-slate-300 ps-2 sm:inline">{t('app_name')}</span>
+          <img src="/brand/logo.png" alt={BRAND.en} className="h-8 w-auto" />
         </Link>
-        <nav className="flex flex-wrap items-center gap-1">
-          <Link href="/" className={link}>{t('dashboard')}</Link>
-          <Link href="/samples" className={link}>{t('samples')}</Link>
-          {canCreate && <Link href="/samples/new" className={link}>{t('new_sample')}</Link>}
-          {profile.role === 'admin' && <Link href="/users" className={link}>{t('users')}</Link>}
-          {profile.role === 'admin' && <Link href="/settings" className={link}>{t('settings')}</Link>}
-        </nav>
-        <div className="ms-auto flex items-center gap-2">
-          <span className="hidden text-xs text-slate-500 sm:inline">
-            {profile.full_name} · {t(`role_${profile.role}`)}
-          </span>
-          <LangToggle />
-          <SignOutButton />
-        </div>
+        <button aria-label="menu" onClick={() => setOpen(true)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-lg leading-none">☰</button>
       </div>
-    </header>
+
+      {open && <div className="fixed inset-0 z-40 bg-black/40 md:hidden print:hidden" onClick={() => setOpen(false)} />}
+
+      <aside
+        className={`fixed inset-y-0 right-0 z-50 flex w-64 flex-col border-l border-slate-200 bg-white transition-transform duration-200 print:hidden md:translate-x-0 ${open ? 'translate-x-0' : 'translate-x-full'}`}
+      >
+        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4">
+          <div className="mx-auto">{logo}</div>
+          <button aria-label="close" onClick={() => setOpen(false)} className="absolute top-3 start-3 rounded-lg px-2 py-1 text-slate-500 md:hidden">✕</button>
+        </div>
+        <p className="px-4 pt-3 text-center text-xs font-semibold text-slate-500">{t('app_name')}</p>
+
+        <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
+          {items.map((it) => (
+            <Link
+              key={it.href}
+              href={it.href}
+              className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                active(it.href) ? 'bg-brand-500 font-semibold text-slate-900 shadow-sm' : 'text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              {it.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex flex-col gap-2 border-t border-slate-100 p-3">
+          <div className="px-1 text-sm">
+            <p className="truncate font-semibold text-slate-900">{profile.full_name}</p>
+            <p className="text-xs text-slate-500">{t(`role_${profile.role}`)}</p>
+          </div>
+          <div className="flex gap-2">
+            <LangToggle />
+            <SignOutButton />
+          </div>
+        </div>
+      </aside>
+    </>
   );
 }
