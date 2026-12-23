@@ -47,6 +47,12 @@ export default async function SamplesPage({ searchParams }: { searchParams: SP }
 
   const { data, error } = await query;
 
+  const exportQs = new URLSearchParams({ lang });
+  (['q', 'status', 'product', 'line', 'from', 'to'] as const).forEach((k) => {
+    const v = searchParams[k];
+    if (v) exportQs.set(k, v);
+  });
+
   const rows = (data ?? []).map((s: any) => ({
     id: s.id,
     sample_no: s.sample_no,
@@ -107,6 +113,12 @@ export default async function SamplesPage({ searchParams }: { searchParams: SP }
       </form>
 
       {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error.message}</p>}
+      <div className="flex flex-wrap items-center gap-3">
+        <a className="btn-secondary" href={`/api/export/samples?${exportQs.toString()}`} download>
+          ⬇ {t('export_excel')}
+        </a>
+        <span className="text-xs text-slate-500">{t('export_note')}</span>
+      </div>
       <SamplesTable rows={rows} canPrint={profile.role !== 'viewer'} canDelete={profile.role === 'admin'} />
       <p className="text-xs text-slate-500">{t('limit_note')}</p>
     </div>

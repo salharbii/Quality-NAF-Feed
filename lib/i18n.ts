@@ -168,6 +168,8 @@ const dict: Record<Lang, Record<string, string>> = {
     self_locked: 'لا يمكنك تغيير دورك أو إيقاف حسابك',
     role_desc: 'مدير: كل الصلاحيات. فاحص: يسجل عينات ويعدل عيناته. مشاهد: عرض فقط.',
     limit_note: 'يعرض أحدث 200 عينة',
+    export_excel: 'تصدير Excel',
+    export_note: 'التصدير يشمل كل العينات المطابقة للتصفية الحالية (حتى 5000 عينة)',
   },
   en: {
     app_name: 'Quality Control System',
@@ -336,6 +338,8 @@ const dict: Record<Lang, Record<string, string>> = {
     self_locked: 'You cannot change your own role or deactivate yourself',
     role_desc: 'Admin: full access. Inspector: records samples and edits own samples. Viewer: read only.',
     limit_note: 'Showing the latest 200 samples',
+    export_excel: 'Export Excel',
+    export_note: 'Export includes all samples matching the current filters (up to 5000)',
   },
 };
 
