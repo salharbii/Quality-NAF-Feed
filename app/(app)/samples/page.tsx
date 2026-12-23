@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import { getLang } from '@/lib/lang';
 import { tr, pick } from '@/lib/i18n';
 import { requireProfile } from '@/lib/session';
@@ -9,6 +10,7 @@ export default async function SamplesPage({ searchParams }: { searchParams: SP }
   const lang = getLang();
   const t = (k: string) => tr(lang, k);
   const { supabase, profile } = await requireProfile();
+  if (profile.role === 'lab') redirect('/lab');
 
   const [{ data: products }, { data: lines }] = await Promise.all([
     supabase.from('products').select('id, name_ar, name_en').eq('is_active', true).order('name_ar'),

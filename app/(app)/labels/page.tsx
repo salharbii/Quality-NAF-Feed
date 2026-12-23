@@ -8,6 +8,7 @@ import LabelSheet from '@/components/LabelSheet';
 export default async function LabelsPage({ searchParams }: { searchParams: { ids?: string } }) {
   const lang = getLang();
   const { supabase, profile } = await requireProfile();
+  if (profile.role === 'lab') redirect('/lab');
   if (profile.role === 'viewer') redirect('/samples');
 
   const ids = (searchParams.ids ?? '')

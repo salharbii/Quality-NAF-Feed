@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getLang } from '@/lib/lang';
 import { tr, pick } from '@/lib/i18n';
 import { requireProfile } from '@/lib/session';
@@ -13,6 +13,7 @@ export default async function SampleDetail({ params }: { params: { id: string } 
   const lang = getLang();
   const t = (k: string) => tr(lang, k);
   const { supabase, profile } = await requireProfile();
+  if (profile.role === 'lab') redirect('/lab');
 
   if (!/^[0-9a-f-]{36}$/i.test(params.id)) notFound();
 

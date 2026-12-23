@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   const username = String(b.username ?? '').trim().toLowerCase();
   const password = String(b.password ?? '');
   const fullName = String(b.full_name ?? '').trim();
-  const role = ['admin', 'inspector', 'viewer'].includes(b.role) ? b.role : 'viewer';
+  const role = ['admin', 'inspector', 'viewer', 'lab'].includes(b.role) ? b.role : 'viewer';
   const isEmail = username.includes('@');
 
   if (!fullName) return fail('full_name required', 400, 'full_name');

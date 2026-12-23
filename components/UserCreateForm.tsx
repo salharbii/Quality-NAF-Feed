@@ -105,6 +105,7 @@ export default function UserCreateForm() {
             <select className="input" value={f.role} onChange={(e) => set('role', e.target.value)}>
               <option value="inspector">{t('role_inspector')}</option>
               <option value="viewer">{t('role_viewer')}</option>
+              <option value="lab">{t('role_lab')}</option>
               <option value="admin">{t('role_admin')}</option>
             </select>
           </label>

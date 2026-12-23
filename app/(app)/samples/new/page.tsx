@@ -4,6 +4,7 @@ import SampleForm from '@/components/SampleForm';
 
 export default async function NewSamplePage() {
   const { supabase, profile } = await requireProfile();
+  if (profile.role === 'lab') redirect('/lab');
   if (profile.role === 'viewer') redirect('/samples');
 
   const [products, lines, stages, types, inspectors, testFields, specs] = await Promise.all([

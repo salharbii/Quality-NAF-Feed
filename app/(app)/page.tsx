@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { getLang } from '@/lib/lang';
 import { tr, pick } from '@/lib/i18n';
@@ -8,7 +9,8 @@ import StatusBadge from '@/components/StatusBadge';
 export default async function Dashboard() {
   const lang = getLang();
   const t = (k: string) => tr(lang, k);
-  const { supabase } = await requireProfile();
+  const { supabase, profile } = await requireProfile();
+  if (profile.role === 'lab') redirect('/lab');
 
   const count = async (build: (q: any) => any) => {
     const { count } = await build(supabase.from('samples').select('*', { count: 'exact', head: true }));

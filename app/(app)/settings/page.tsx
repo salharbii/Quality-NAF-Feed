@@ -10,13 +10,14 @@ export default async function SettingsPage() {
   const { supabase, profile } = await requireProfile();
   if (profile.role !== 'admin') redirect('/');
 
-  const [products, fields, lines, types, stages, specs] = await Promise.all([
+  const [products, fields, lines, types, stages, specs, labFields] = await Promise.all([
     supabase.from('products').select('*').order('created_at'),
     supabase.from('test_fields').select('*').order('sort_order'),
     supabase.from('production_lines').select('*').order('created_at'),
     supabase.from('sample_types').select('*').order('name_ar'),
     supabase.from('production_stages').select('*').order('sort_order'),
     supabase.from('quality_specifications').select('product_id, test_field_id, min_value, max_value, is_active'),
+    supabase.from('lab_test_fields').select('*').order('sort_order'),
   ]);
 
   const data = {
@@ -27,6 +28,7 @@ export default async function SettingsPage() {
     types: types.data ?? [],
     stages: stages.data ?? [],
     specs: specs.data ?? [],
+    labFields: labFields.data ?? [],
   };
 
   return (

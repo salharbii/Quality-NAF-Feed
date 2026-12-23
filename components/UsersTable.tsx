@@ -13,7 +13,7 @@ type Row = {
   email?: string | null;
   employee_no: string | null;
   job_title: string | null;
-  role: 'admin' | 'inspector' | 'viewer';
+  role: 'admin' | 'inspector' | 'viewer' | 'lab';
   is_active: boolean;
 };
 
@@ -111,6 +111,7 @@ export default function UsersTable({ rows, meId }: { rows: Row[]; meId: string }
                     <option value="admin">{t('role_admin')}</option>
                     <option value="inspector">{t('role_inspector')}</option>
                     <option value="viewer">{t('role_viewer')}</option>
+                    <option value="lab">{t('role_lab')}</option>
                   </select>
                 </td>
                 <td className="td">

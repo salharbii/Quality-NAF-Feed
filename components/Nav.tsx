@@ -17,11 +17,19 @@ export default function Nav({ lang, profile }: { lang: Lang; profile: Profile })
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
 
-  const canCreate = profile.role !== 'viewer';
-  const items: { href: string; label: string }[] = [
+  const isLab = profile.role === 'lab';
+  const canCreate = profile.role === 'admin' || profile.role === 'inspector';
+  const labItems = [
+    { href: '/lab', label: t('lab') },
+    { href: '/lab/new', label: t('lab_new') },
+  ];
+  const items: { href: string; label: string }[] = isLab
+    ? labItems
+    : [
     { href: '/', label: t('dashboard') },
     { href: '/samples', label: t('samples') },
     ...(canCreate ? [{ href: '/samples/new', label: t('new_sample') }] : []),
+    ...(profile.role === 'admin' ? labItems : []),
     ...(profile.role === 'admin'
       ? [
           { href: '/trash', label: t('trash') },
@@ -33,6 +41,7 @@ export default function Nav({ lang, profile }: { lang: Lang; profile: Profile })
   const active = (href: string) => {
     if (href === '/') return pathname === '/';
     if (href === '/samples') return pathname === '/samples' || (pathname.startsWith('/samples/') && pathname !== '/samples/new');
+    if (href === '/lab') return pathname === '/lab' || (pathname.startsWith('/lab/') && pathname !== '/lab/new');
     return pathname === href || pathname.startsWith(href + '/');
   };
 

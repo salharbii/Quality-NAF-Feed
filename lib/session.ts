@@ -5,7 +5,7 @@ import { createClient } from './supabase/server';
 export type Profile = {
   id: string;
   full_name: string;
-  role: 'admin' | 'inspector' | 'viewer';
+  role: 'admin' | 'inspector' | 'viewer' | 'lab';
   is_active: boolean;
 };
 
