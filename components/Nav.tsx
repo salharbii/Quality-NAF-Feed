@@ -39,7 +39,8 @@ export default function Nav({ lang, profile }: { lang: Lang; profile: Profile })
   const logo = (
     <Link href="/" className="flex flex-col items-center gap-1">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/logo.png" alt={BRAND.en} className="brand-chip h-14 w-auto" />
+      <img src="/brand/logo.png" alt={BRAND.en} className="logo-lt h-16 w-auto" />
+      <img src="/brand/logo-dark.png" alt={BRAND.en} className="logo-dk h-16 w-auto" />
     </Link>
   );
 
@@ -49,7 +50,8 @@ export default function Nav({ lang, profile }: { lang: Lang; profile: Profile })
       <div className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-3 py-2 md:hidden print:hidden">
         <Link href="/" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo.png" alt={BRAND.en} className="brand-chip h-8 w-auto" />
+          <img src="/brand/logo.png" alt={BRAND.en} className="logo-lt h-8 w-auto" />
+          <img src="/brand/logo-dark.png" alt={BRAND.en} className="logo-dk h-8 w-auto" />
         </Link>
         <button aria-label="menu" onClick={() => setOpen(true)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-lg leading-none">☰</button>
       </div>

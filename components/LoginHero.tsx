@@ -29,11 +29,13 @@ export default function LoginHero({ subtitle, slogan }: { subtitle: string; slog
 
       <div className="login-glow absolute left-1/2 top-4 h-40 w-40 -translate-x-1/2 rounded-full" aria-hidden />
 
-      <div className="brand-plate relative w-72 sm:w-80" style={{ aspectRatio: `${W} / ${H}` }} role="img" aria-label={`${BRAND.ar} — ${BRAND.en}`}>
+      <div className="relative w-72 sm:w-80" style={{ aspectRatio: `${W} / ${H}` }} role="img" aria-label={`${BRAND.ar} — ${BRAND.en}`}>
         {/* eslint-disable @next/next/no-img-element */}
         <img src="/brand/wheat.png" alt="" className="login-wheat absolute" style={pos(32, 0, 68, 182)} />
-        <img src="/brand/mark.png" alt="" className="login-mark absolute" style={pos(100, 20, 202, 163)} />
-        <img src="/brand/names.png" alt="" className="login-names absolute" style={pos(0, 197, 336, 53)} />
+        <img src="/brand/mark.png" alt="" className="login-mark logo-lt absolute" style={pos(100, 20, 202, 163)} />
+        <img src="/brand/mark-dark.png" alt="" className="login-mark logo-dk absolute" style={pos(100, 20, 202, 163)} />
+        <img src="/brand/names.png" alt="" className="login-names logo-lt absolute" style={pos(0, 197, 336, 53)} />
+        <img src="/brand/names-dark.png" alt="" className="login-names logo-dk absolute" style={pos(0, 197, 336, 53)} />
         {/* eslint-enable @next/next/no-img-element */}
       </div>
 

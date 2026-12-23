@@ -79,10 +79,10 @@ html, body {
 .page-bg { background: var(--page-grad); }
 
 @media screen {
-  /* الشعار نصه أسود: في الوضع الداكن نضعه على لوحة فاتحة ليبقى واضحًا */
-  .dark .brand-chip { background: #fffdf4; border-radius: 12px; padding: 6px 10px; box-sizing: content-box; }
-  .brand-plate { isolation: isolate; }
-  .dark .brand-plate::before { content: ''; position: absolute; inset: -16px -18px; background: #fffdf4; border-radius: 24px; z-index: -1; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+  /* الشعار: نسخة فاتحة الكتابة في الوضع الداكن */
+  .logo-dk { display: none; }
+  .dark .logo-dk { display: block; }
+  .dark .logo-lt { display: none; }
   html.dark { color-scheme: dark; --page-grad: linear-gradient(#0b1220, #14192b, #0b1220); }
   .dark .bg-white { background-color: #111a2e; }
   .dark .bg-slate-50 { background-color: #0b1220; }
